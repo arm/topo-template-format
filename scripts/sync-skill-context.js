@@ -22,7 +22,7 @@ const shared_context_syncs = {
 
 const specific_syncs = [
   {
-    source: path.join(root, "docs", "Build Optimisation.md"),
+    source: path.join(root, "docs", "04-build-optimization.md"),
     destinations: [
       path.join(
         skills_dir,

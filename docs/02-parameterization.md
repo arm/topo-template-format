@@ -1,4 +1,4 @@
-# Topo Parameterization
+# Parameterization
 
 ## Overview
 

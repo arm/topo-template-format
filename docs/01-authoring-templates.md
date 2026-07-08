@@ -1,4 +1,4 @@
-# Topo Template Authoring Guide
+# Authoring Guide
 
 This guide details how to create Topo Templates for the Topo ecosystem.
 
