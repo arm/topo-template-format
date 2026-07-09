@@ -55,10 +55,10 @@ We welcome any contributors who wish to add their own Project to the project cat
 
 This repository includes public agent skills that help authors create and validate Topo Projects.
 
-- `topo-template-context`: provides Topo and Topo Project reference context for questions about `x-topo` metadata, schema, docs, and CLI Project behavior.
-- `topo-template-bootstrap`: converts a repository into a Topo Project by adding or improving `compose.yaml` and `x-topo` metadata.
-- `topo-template-lint`: reviews an existing Topo Project for correctness, consistency, and authoring best practices.
-- `topo-template-optimize-deployment`: optimizes `topo deploy` or Docker build performance for initial deployment and iteration workflows.
+- `topo-project-context`: provides Topo and Topo Project reference context for questions about `x-topo` metadata, schema, docs, and CLI Project behavior.
+- `topo-project-bootstrap`: converts a repository into a Topo Project by adding or improving `compose.yaml` and `x-topo` metadata.
+- `topo-project-lint`: reviews an existing Topo Project for correctness, consistency, and authoring best practices.
+- `topo-project-optimize-deployment`: optimizes `topo deploy` or Docker build performance for initial deployment and iteration workflows.
 
 ### Installing Skills
 

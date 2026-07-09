@@ -24,7 +24,7 @@ To test skills from this checkout while developing them, install the local repos
 npx skills add . --global
 ```
 
-Each installable skill folder should be self-contained, but shared Topo Template context is maintained in `skills/_shared/topo-template-context.md` to avoid hand-edited drift across skills. After editing that shared context, update each skill's `references/topo-template-context.md` copy:
+Each installable skill folder should be self-contained, but shared Topo Project context is maintained in `skills/_shared/topo-project-context.md` to avoid hand-edited drift across skills. After editing that shared context, update each skill's `references/topo-project-context.md` copy:
 
 ```bash
 npm run sync:skills

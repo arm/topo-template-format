@@ -7,16 +7,16 @@ const skills_dir = path.join(root, "skills");
 const check = process.argv.includes("--check");
 
 const shared_context_syncs = {
-  source: path.join(skills_dir, "_shared", "topo-template-context.md"),
+  source: path.join(skills_dir, "_shared", "topo-project-context.md"),
   destinations: fs
     .readdirSync(skills_dir, { withFileTypes: true })
     .filter(
-      (entry) => entry.isDirectory() && entry.name.startsWith("topo-template-"),
+      (entry) => entry.isDirectory() && entry.name.startsWith("topo-project-"),
     )
     .map((entry) => path.join(skills_dir, entry.name))
     .filter((skill_dir) => fs.existsSync(path.join(skill_dir, "SKILL.md")))
     .map((skill_dir) =>
-      path.join(skill_dir, "references", "topo-template-context.md"),
+      path.join(skill_dir, "references", "topo-project-context.md"),
     ),
 };
 
@@ -26,7 +26,7 @@ const specific_syncs = [
     destinations: [
       path.join(
         skills_dir,
-        "topo-template-optimize-deployment",
+        "topo-project-optimize-deployment",
         "references",
         "docker-build-performance.md",
       ),
