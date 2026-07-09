@@ -1,16 +1,16 @@
-# Parameterization
+# Project Configuration
 
 ## Overview
 
-Templates support parameterization through Docker build arguments:
+Topo Projects support configuration through project parameters:
 
-- `x-topo.args` defines argument metadata (description, whether required, examples, and advisory hints)
-- Standard Compose `build.args` provides argument values
+- `x-topo.parameters` defines parameter metadata (description, whether required, examples, and advisory hints)
+- Standard Compose `build.args` provides Docker build argument values when parameters are passed into image builds
 
-## How Parameterization Works
+## How Project Parameters Work
 
-Templates extend [compose-spec](https://compose-spec.io/) with `x-topo.args` to define and document build arguments.
-Unless a service is intended for a remote processor, every service definition in these examples (and in compliant Templates) must include `platform: linux/arm64`. Remote processor services omit `platform` but must set `remoteproc` as their `runtime` so Implementations can recognize the exception.
+Projects extend [compose-spec](https://compose-spec.io/) with `x-topo.parameters` to define and document user-configurable project parameters.
+Unless a service is intended for a remote processor, every service definition in these examples (and in compliant Projects) must include `platform: linux/arm64`. Remote processor services omit `platform` but must set `remoteproc` as their `runtime` so Implementations can recognize the exception.
 
 **compose.yaml**
 
@@ -21,15 +21,15 @@ services:
     build:
       context: .
       # Optional default: allows running with plain docker compose
-      # Not used by Implementations that read x-topo.args
+      # Not used by Implementations that read x-topo.parameters
       args:
         GREETING: "Hello, World"
 
 x-topo:
   name: "Topo Welcome"
 
-  # Build argument metadata for interactive prompting
-  args:
+  # Project parameter metadata for interactive prompting
+  parameters:
     # Implementations prompt users to provide these values
     GREETING:
       description: |
@@ -38,7 +38,7 @@ x-topo:
       example: "Hello from Arm SME"
 ```
 
-These build args are then consumed in the service's Dockerfile as `ARG`
+These project parameters are then passed to the service's Dockerfile as standard Docker `ARG` values when the service uses Compose `build.args`.
 
 ### Example Dockerfile
 
@@ -50,7 +50,7 @@ FROM nginx:alpine
 ARG GREETING
 
 # Docker files cannot require an arg - it is necessary to force failure if the value is not specified
-RUN test -n "$GREETING" || (echo "ERROR: GREETING build argument is required" && exit 1)
+RUN test -n "$GREETING" || (echo "ERROR: GREETING project parameter is required" && exit 1)
 ...
 ```
 
@@ -60,36 +60,36 @@ RUN test -n "$GREETING" || (echo "ERROR: GREETING build argument is required" &&
 
 Users can initialize a new Project, resulting in an empty `compose.yaml` file.
 
-### Extending Projects with Templated Services
+### Extending Projects with Project Services
 
-When users extend a Project with services defined in a Template, Implementations must handle build argument collection and validation. The examples below illustrate how a CLI interface might handle this:
+When users extend a Project with services defined in another Project, Implementations must handle project parameter collection and validation. The examples below illustrate how a CLI interface might handle this:
 
 **Interactive Mode**
-Implementations may choose to prompt users when required arguments are missing:
+Implementations may choose to prompt users when required parameters are missing:
 
 ```
 $ topo extend ...
 
-Missing Build Arg
+Missing Project Parameter
 The greeting message to display in the container
 GREETING (required)> Sup
 ```
 
-**Direct Argument Specification**
-Implementations may support providing arguments directly:
+**Direct Parameter Specification**
+Implementations may support providing parameters directly:
 
 ```
 $ topo extend ... GREETING=Sup`
 ```
 
 **Non-Interactive Mode)**
-Implementations may support a non-interactive mode that errors on missing required arguments:
+Implementations may support a non-interactive mode that errors on missing required parameters:
 
 ```
 $ topo extend ... --no-prompt
 
-error: "Missing build args"
-missing_args:
+error: "Missing project parameters"
+missing_parameters:
     GREETING:
       description: |
           The greeting message to display in the container
@@ -97,15 +97,15 @@ missing_args:
       example: "Hello from Arm SME"
 ```
 
-## Argument Hints
+## Parameter Hints
 
-Argument definitions may include `hints`, which Implementations can use to discover, filter, or suggest suitable argument values. Hints do not define validation constraints, and Implementations may ignore hints they do not understand.
+Parameter definitions may include `hints`, which Implementations can use to discover, filter, or suggest suitable parameter values. Hints do not define validation constraints, and Implementations may ignore hints they do not understand.
 
 Hint keys must use lowercase dotted namespaces to avoid collisions, such as `huggingface.task` or `file.format`. Hint values may be strings, numbers, booleans, or arrays of those scalar values.
 
 ```yaml
 x-topo:
-  args:
+  parameters:
     MODEL:
       description: "Model artifact reference"
       default: "bartowski/Qwen_Qwen3.5-0.8B-GGUF:SmolLM2-135M-Instruct-Q4_K_M.gguf"
@@ -121,17 +121,17 @@ Recommended hint key conventions include:
 
 ### Processing Steps
 
-When users extend a Project with a Template, Implementations should perform the following steps:
+When users extend a Project with another Project, Implementations should perform the following steps:
 
-1.  Retrieve the Template repository (e.g., clone to a local subdirectory)
-1.  Parse the Template's `compose.yaml` and read argument metadata from `x-topo.args`
-1.  Collect values for any required arguments from `x-topo.args` (e.g., by prompting the user)
-1.  Update the Project's `compose.yaml` with a service definition that extends the Template
-1.  Set the `services.<service-name>.build.args` with the collected values
+1.  Retrieve the Project repository (e.g., clone to a local subdirectory)
+1.  Parse the Project's `compose.yaml` and read parameter metadata from `x-topo.parameters`
+1.  Collect values for any required parameters from `x-topo.parameters` (e.g., by prompting the user)
+1.  Update the Project's `compose.yaml` with a service definition that extends the retrieved Project
+1.  Set the `services.<service-name>.build.args` with the collected values when those parameters are consumed as Docker build arguments
 
 ### Resulting Configuration
 
-After adding the service with build arguments, the compose file is updated:
+After adding the service with project parameters, the compose file is updated:
 
 **compose.yaml**
 
@@ -146,24 +146,24 @@ services:
         GREETING: "Sup"
 ```
 
-## Parameterization Layering
+## Project Configuration Layering
 
-### Templates Satisfying Requirements
+### Projects Satisfying Requirements
 
-Templates can provide default `build.args` values that satisfy requirements from Templates they extend. When a Template provides a value for an argument that another Template marks as `required: true`, that argument effectively becomes **optional** for end users.
+Projects can provide default `build.args` values that satisfy requirements from Projects they extend. When a Project provides a value for a parameter that another Project marks as `required: true`, that parameter effectively becomes **optional** for end users.
 
-**Extended Template's compose.yaml**
+**Extended Project's compose.yaml**
 
 ```yaml
 x-topo:
-  args:
+  parameters:
     GREETING:
       description: The greeting message to display
       required: true
       example: "Hello, World"
 ```
 
-**Parent Template's compose.yaml**
+**Parent Project's compose.yaml**
 
 ```yaml
 services:
@@ -173,19 +173,19 @@ services:
       service: welcome
     build:
       args:
-        GREETING: "Hello from Arm SME Project" # Satisfies the extended Template's requirement
+        GREETING: "Hello from Arm SME Project" # Satisfies the extended Project's requirement
 ```
 
 This layering means:
 
-- The extended Template declares `GREETING` as required
-- The parent Template provides a default value
+- The extended Project declares `GREETING` as required
+- The parent Project provides a default value
 - End users can accept the default or override it
-- The Template runs with plain `docker compose up` without prompting
+- The Project runs with plain `docker compose up` without prompting
 
-### Templates Adding Parameterization
+### Projects Adding Configuration
 
-Templates can also define their own `x-topo.args` to expose configuration:
+Projects can also define their own `x-topo.parameters` to expose configuration:
 
 ```yaml
 services:
@@ -205,17 +205,17 @@ services:
         MODEL: qwen3:0.6B
 
 x-topo:
-  name: "My Template"
-  args:
+  name: "My Project"
+  parameters:
     MODEL:
       description: "hugging face model ID to use"
       required: true
       default: qwen3:7B
 ```
 
-The effective required arguments for the Template are:
+The effective required parameters for the Project are:
 
-- Template-level args marked as `required: true`
-- Extended Template args marked as `required: true` that the parent Template hasn't provided defaults for
+- Project-level parameters marked as `required: true`
+- Extended Project parameters marked as `required: true` that the parent Project hasn't provided defaults for
 
-When users instantiate a Template as a new Project, Implementations should collect required arguments in the same manner as when extending an existing Project with a Template.
+When users create a new Project from an existing Project, Implementations should collect required parameters in the same manner as when extending an existing Project with another Project.

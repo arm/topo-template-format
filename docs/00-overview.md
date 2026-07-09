@@ -97,8 +97,8 @@ x-topo:
   description: string # Optional
   features: [string] # Optional
   deployment_success_message: string # Optional
-  args: # Optional
-    <ARG_NAME>:
+  parameters: # Optional
+    <PARAMETER_NAME>:
       description: string # Optional
       required: boolean # Optional
       default: string # Optional
@@ -119,8 +119,8 @@ Target features required or utilised by the Project (e.g., `SVE`, `NEON`, `SME`)
 **`deploy_success_message`** (string, optional)
 Message displayed to the user after a successful deployment. If omitted, a default message is shown.
 
-**`args`** (object, optional)
-Dictionary of build argument definitions. Each key is an argument name (e.g., `GREETING`) with the following properties:
+**`parameters`** (object, optional)
+Dictionary of project parameter definitions. Each key is a parameter name (e.g., `GREETING`) with the following properties:
 
 - **`description`** (string, optional) — Context displayed in user prompts
 - **`required`** (boolean, optional) — If `true`, Implementations must enforce input or error

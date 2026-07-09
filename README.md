@@ -23,21 +23,21 @@ x-topo:
   name: "hello-world"
   description: "A simple greeting app for Arm"
   features: ["NEON"]
-  args:
+  parameters:
     GREETING:
       description: "Message shown by the app"
       required: true
       example: "Hello from Arm"
 ```
 
-Because this is valid Compose, any Project can be run with plain `docker compose`. The `x-topo` block is what allows tools like Topo to add interactive configuration, argument validation, and target feature matching on top.
+Because this is valid Compose, any Project can be run with plain `docker compose`. The `x-topo` block is what allows tools like Topo to add interactive configuration, parameter validation, and target feature matching on top.
 
 ## Specification
 
 - Human-readable spec:
   - [Overview](docs/00-overview.md)
   - [Authoring Topo Projects](docs/01-authoring-projects.md)
-  - [Parameterization](docs/02-parameterization.md)
+  - [Project Configuration](docs/02-parameterization.md)
   - [Schema Compliance](docs/03-schema.md)
 - Machine-readable schema:
   - [`schema/topo-project-specification.json`](schema/topo-project-specification.json)

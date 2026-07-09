@@ -31,12 +31,12 @@
               "type": "string",
               "description": "Message displayed to the user after a successful deployment. If omitted, a default message is shown."
             },
-            "args": {
+            "parameters": {
               "type": "object",
-              "description": "Dictionary of build argument definitions.",
+              "description": "Dictionary of project parameter definitions.",
               "additionalProperties": {
                 "type": "object",
-                "description": "Build argument definition.",
+                "description": "Project parameter definition.",
                 "properties": {
                   "description": {
                     "type": "string",
@@ -56,7 +56,7 @@
                   },
                   "hints": {
                     "type": "object",
-                    "description": "Advisory metadata that Implementations may use to discover, filter, or suggest suitable argument values. Unknown hint keys should be ignored.",
+                    "description": "Advisory metadata that Implementations may use to discover, filter, or suggest suitable parameter values. Unknown hint keys should be ignored.",
                     "patternProperties": {
                       "^[a-z][a-z0-9-]*(\\.[a-z][a-z0-9-]*)+$": {
                         "oneOf": [

@@ -21,7 +21,7 @@ services:
     platform: linux/arm64
     build:
       context: .
-      # (Optional) defaults for plain docker compose; Implementations may override these from x-topo args
+      # (Optional) defaults for plain docker compose; Implementations may override these from x-topo parameters
       args:
         GREETING: "Hello, World"
 
@@ -29,9 +29,9 @@ x-topo:
   name: "hello-world"
   description: |
     A simple Hello World service with a customizable greeting.
-  # ARGUMENT DEFINITIONS
+  # PROJECT PARAMETER DEFINITIONS
   # These enable interactive prompting behavior.
-  args:
+  parameters:
     GREETING:
       description: "The greeting message to display"
       required: true
@@ -49,7 +49,7 @@ FROM nginx:alpine
 ARG GREETING
 
 # 2. Enforce requirement (Best Practice)
-RUN test -n "$GREETING" || (echo "ERROR: GREETING build argument is required" && exit 1)
+RUN test -n "$GREETING" || (echo "ERROR: GREETING project parameter is required" && exit 1)
 
 # 3. Use the arg to create a simple HTML page
 RUN echo "<h1>$GREETING</h1>" > /usr/share/nginx/html/index.html
@@ -67,8 +67,8 @@ x-topo:
   description: string # Optional
   features: [string] # Optional
   deployment_success_message: string # Optional
-  args: # Optional
-    <ARG_NAME>:
+  parameters: # Optional
+    <PARAMETER_NAME>:
       description: string # Optional
       required: boolean # Optional
       default: string # Optional
@@ -88,7 +88,7 @@ topo init
 # Use your Project using the local directory option `dir:`
 topo extend compose.yaml dir:./path/to/my-project
 
-# The CLI will prompt for arguments specified in your service
+# The CLI will prompt for project parameters specified in your service
 
 # Verify build success
 topo deploy --target root@some-ssh-target
