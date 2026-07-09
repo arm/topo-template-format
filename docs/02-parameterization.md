@@ -5,7 +5,7 @@
 Topo Projects support configuration through project parameters:
 
 - `x-topo.parameters` defines parameter metadata (description, whether required, examples, and advisory hints)
-- Standard Compose `build.args` provides Docker build argument values when parameters are passed into image builds
+- When a project parameter is used during an image build, its value is passed through standard Compose `build.args` and consumed by the Dockerfile as an `ARG`
 
 ## How Project Parameters Work
 
