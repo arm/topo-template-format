@@ -1,19 +1,19 @@
-# Authoring Guide
+# Topo Project Authoring Guide
 
-This guide details how to create Topo Templates for the Topo ecosystem.
+This guide details how to create Topo Projects for the Topo ecosystem.
 
 ## File Structure
 
 ```
-my-template/
+my-project/
 ├── compose.yaml   # REQUIRED: The definition file
-├── Dockerfile     # Optional, but typical for Templates defining custom images
+├── Dockerfile     # Optional, but typical for Projects defining custom images
 └── ...            # Any other files supporting the service, e.g. source code
 ```
 
 ## The compose.yaml
 
-You must extend the standard [Compose Spec](https://compose-spec.io) with `x-topo` metadata. In addition, all Template services must explicitly set `platform: linux/arm64` so Implementations target Arm64. The only exception is for services deployed via remoteproc.
+You must extend the standard [Compose Spec](https://compose-spec.io) with `x-topo` metadata. In addition, all Project services must explicitly set `platform: linux/arm64` so Implementations target Arm64. The only exception is for services deployed via remoteproc.
 
 ```yaml
 services:
@@ -77,16 +77,16 @@ x-topo:
 
 ---
 
-## 4. Testing Your Template
+## 4. Testing Your Project
 
-Use the Topo CLI to verify your Templates locally.
+Use the Topo CLI to verify your Projects locally.
 
 ```sh
 # Create a compose.yaml
 topo init
 
-# Use your Template using the local directory option `dir:`
-topo extend compose.yaml dir:./path/to/my-template
+# Use your Project using the local directory option `dir:`
+topo extend compose.yaml dir:./path/to/my-project
 
 # The CLI will prompt for arguments specified in your service
 

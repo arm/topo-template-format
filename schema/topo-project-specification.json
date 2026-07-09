@@ -14,15 +14,15 @@
           "properties": {
             "name": {
               "type": "string",
-              "description": "Unique identifier for the Template."
+              "description": "Unique identifier for the Project."
             },
             "description": {
               "type": "string",
-              "description": "Multiline human-readable explanation of what the Template does."
+              "description": "Multiline human-readable explanation of what the Project does."
             },
             "features": {
               "type": "array",
-              "description": "Target features required or utilised by the Template (e.g., `SVE`, `NEON`, `SME`).",
+              "description": "Target features required or utilised by the Project (e.g., `SVE`, `NEON`, `SME`).",
               "items": {
                 "type": "string"
               }
@@ -115,7 +115,7 @@
                   "properties": {
                     "platform": {
                       "const": "linux/arm64",
-                      "description": "Template services must default to linux/arm64 to ensure compatibility with the target."
+                      "description": "Project services must default to linux/arm64 to ensure compatibility with the target."
                     }
                   }
                 }
