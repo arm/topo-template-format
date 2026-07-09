@@ -1,4 +1,4 @@
-# Topo Template Format Specification
+# Topo Project Specification
 
 A Topo Template is a containerized sample project for Arm-based Linux systems. At minimum, it is a directory containing a `compose.yaml`, Dockerfiles, and source code, with an `x-topo` metadata block that describes what the Template does, what hardware features it requires, and what parameters a user can configure.
 
@@ -36,11 +36,11 @@ Because this is valid Compose, any Template can be run with plain `docker compos
 
 - Human-readable spec:
   - [Overview](docs/00-overview.md)
-  - [Authoring Templates](docs/01-authoring-templates.md)
+  - [Authoring Templates](docs/01-authoring-projects.md)
   - [Parameterization](docs/02-parameterization.md)
   - [Schema Compliance](docs/03-schema.md)
 - Machine-readable schema:
-  - [`schema/topo-template-format.json`](schema/topo-template-format.json)
+  - [`schema/topo-project-specification.json`](schema/topo-project-specification.json)
 
 ## Discover Topo Templates
 
@@ -65,7 +65,7 @@ This repository includes public agent skills that help authors create and valida
 You can install the skills with [`npx skills`](https://github.com/vercel-labs/skills):
 
 ```sh
-npx skills add arm/topo-template-format
+npx skills add arm/topo-project-specification
 ```
 
 Or install the skills manually by copying or symlinking the directories under `skills/` into your agent's skills directory.
@@ -76,13 +76,13 @@ Restart your agent after installing or updating skills.
 
 If you want your Template to be added to the Template list:
 
-1. Review the [Authoring Templates section of the Specification](docs/01-authoring-templates.md).
+1. Review the [Authoring Templates section of the Specification](docs/01-authoring-projects.md).
 2. [Validate Schema Compliance](./README.md#validate-schema-compliance) of your proposed Template.
 3. Open a Pull Request in the `Topo Project Catalog` repository to update the [catalog sources](https://github.com/arm/topo-project-catalog/blob/main/data/github_sources.json).
 
 ### Validate Schema Compliance
 
-The [machine-readable schema](schema/topo-template-format.json) to check any Template against is provided as a [JSON schema](https://json-schema.org/) and is therefore compatible with any supported tooling.
+The [machine-readable schema](schema/topo-project-specification.json) to check any Template against is provided as a [JSON schema](https://json-schema.org/) and is therefore compatible with any supported tooling.
 
 For validation workflows, see:
 

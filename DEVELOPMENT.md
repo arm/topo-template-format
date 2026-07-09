@@ -1,6 +1,6 @@
 # Development Guide
 
-This guide covers the development workflow, tools, and conventions for contributing to the Topo Template Specification.
+This guide covers the development workflow, tools, and conventions for contributing to the Topo Project Specification.
 
 ## Formatting
 

@@ -1,16 +1,16 @@
 {
   "$schema": "https://json-schema.org/draft-07/schema",
-  "$id": "topo-template-specification",
+  "$id": "topo-project-specification",
   "type": "object",
-  "title": "Topo Template Specification",
-  "description": "Schema for Topo Template files, extending the Compose specification.",
+  "title": "Topo Project Specification",
+  "description": "Schema for Topo Project files, extending the Compose specification.",
   "allOf": [
     {
       "type": "object",
       "properties": {
         "x-topo": {
           "type": "object",
-          "description": "Topo Template extension properties.",
+          "description": "Topo Project extension properties.",
           "properties": {
             "name": {
               "type": "string",

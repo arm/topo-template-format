@@ -1,13 +1,13 @@
 # Schema Compliance
 
-The [machine-readable schema](https://raw.githubusercontent.com/arm/topo-template-format/refs/heads/main/schema/topo-template-format.json) to check any project against is provided as a [JSON schema](https://json-schema.org/) and is therefore compatible with any supported tooling.
+The [machine-readable schema](https://raw.githubusercontent.com/arm/topo-project-specification/refs/heads/main/schema/topo-project-specification.json) to check any project against is provided as a [JSON schema](https://json-schema.org/) and is therefore compatible with any supported tooling.
 
 ## Validating Schema Compliance in Your Editor
 
 The schema can be associated with a Template file using a [yaml-language-server](https://github.com/redhat-developer/yaml-language-server) modeline comment. Add the following line to the top of your `compose.yaml`:
 
 ```yaml
-# yaml-language-server: $schema=https://raw.githubusercontent.com/arm/topo-template-format/refs/heads/main/schema/topo-template-format.json
+# yaml-language-server: $schema=https://raw.githubusercontent.com/arm/topo-project-specification/refs/heads/main/schema/topo-project-specification.json
 services:
   # ...
 
@@ -26,5 +26,5 @@ You can validate any Template `compose.yaml` from the command line with `check-j
 
 ```sh
 pip install check-jsonschema
-check-jsonschema --schemafile schema/topo-template-format.json path/to/compose.yaml
+check-jsonschema --schemafile schema/topo-project-specification.json path/to/compose.yaml
 ```

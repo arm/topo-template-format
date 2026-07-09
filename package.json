@@ -1,7 +1,7 @@
 {
-  "name": "topo-template-format",
+  "name": "topo-project-specification",
   "version": "1.0.0",
-  "description": "Topo Template Format documentation",
+  "description": "Topo Project Specification documentation",
   "scripts": {
     "format": "prettier --write .",
     "sync:skills": "node scripts/sync-skill-context.js",
