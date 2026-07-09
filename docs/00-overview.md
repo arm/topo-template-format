@@ -1,4 +1,4 @@
-# Topo Templates
+# Overview
 
 A Topo Template is a repository that defines one or more container services using the [Compose Spec](https://compose-spec.io) with Topo-specific metadata.
 
@@ -74,11 +74,10 @@ This allows Templates to be runnable with plain `docker compose` while Implement
 
 ## Spec Examples
 
-- [Lightbulb LLM Heterogenous](https://github.com/arm/Lightbulb-LLM-Heterogenous)
-- [Topo Armv9 CPU LLM Chat](https://github.com/arm/topo-armv9-cpu-llm-chat)
-- [Topo Kleidi Service](https://github.com/arm/topo-kleidi-service)
-- [Topo Cortex-A Welcome](https://github.com/arm/topo-cortexa-welcome)
-- [Topo SIMD Visual Benchmark](https://github.com/arm/topo-simd-visual-benchmark)
+- [Hello World](https://github.com/Arm-Examples/topo-welcome)
+- [Lightbulb Moment](https://github.com/Arm-Examples/topo-lightbulb-moment)
+- [Topo llama.cpp WebUI Chat](https://github.com/Arm-Examples/topo-llama-web-ui)
+- [SIMD Visual Benchmark](https://github.com/Arm-Examples/topo-simd-visual-benchmark)
 
 ## Use Cases
 

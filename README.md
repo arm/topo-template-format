@@ -35,10 +35,10 @@ Because this is valid Compose, any Template can be run with plain `docker compos
 ## Specification
 
 - Human-readable spec:
-  - [Overview](00-overview.md)
-  - [Authoring Templates](01-authoring-templates.md)
-  - [Parameterization](02-parameterization.md)
-  - [Schema Compliance](03-schema.md)
+  - [Overview](docs/00-overview.md)
+  - [Authoring Templates](docs/01-authoring-templates.md)
+  - [Parameterization](docs/02-parameterization.md)
+  - [Schema Compliance](docs/03-schema.md)
 - Machine-readable schema:
   - [`schema/topo-template-format.json`](schema/topo-template-format.json)
 
@@ -46,8 +46,8 @@ Because this is valid Compose, any Template can be run with plain `docker compos
 
 A curated list of example Templates can be found either via:
 
-- the [topo templates](https://github.com/arm/topo?tab=readme-ov-file#3-find-a-template) command or
-- the [topo catalog](https://github.com/arm/topo/blob/main/internal/catalog/data/templates.json).
+- the [topo templates](https://github.com/arm/topo#2-find-a-template) command or
+- the [topo catalog](https://github.com/arm/topo-project-catalog/blob/main/data/catalog.json).
 
 We welcome any contributors who wish to add their own Template to the list to submit a Pull Request as indicated below.
 
@@ -76,9 +76,9 @@ Restart your agent after installing or updating skills.
 
 If you want your Template to be added to the Template list:
 
-1. Review the [Authoring Templates section of the Specification](01-authoring-templates.md).
+1. Review the [Authoring Templates section of the Specification](docs/01-authoring-templates.md).
 2. [Validate Schema Compliance](./README.md#validate-schema-compliance) of your proposed Template.
-3. Open a Pull Request in the `Topo` repository to update the [Topo Template catalog](https://github.com/arm/topo/blob/main/internal/catalog/data/templates.json).
+3. Open a Pull Request in the `Topo Project Catalog` repository to update the [catalog sources](https://github.com/arm/topo-project-catalog/blob/main/data/github_sources.json).
 
 ### Validate Schema Compliance
 
@@ -86,8 +86,8 @@ The [machine-readable schema](schema/topo-template-format.json) to check any Tem
 
 For validation workflows, see:
 
-- [Validating Schema Compliance in Your Editor](03-schema.md#validating-schema-compliance-in-your-editor)
-- [Validating Schema Compliance using CLI](03-schema.md#validating-schema-compliance-using-cli)
+- [Validating Schema Compliance in Your Editor](docs/03-schema.md#validating-schema-compliance-in-your-editor)
+- [Validating Schema Compliance using CLI](docs/03-schema.md#validating-schema-compliance-using-cli)
 
 ## Versioning
 
