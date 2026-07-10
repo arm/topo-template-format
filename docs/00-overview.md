@@ -1,6 +1,6 @@
 # Overview
 
-A Topo Template is a repository that defines one or more container services using the [Compose Spec](https://compose-spec.io) with Topo-specific metadata.
+A Topo Project is a repository that defines one or more container services using the [Compose Spec](https://compose-spec.io) with Topo-specific metadata.
 
 ## Requirements
 
@@ -13,9 +13,9 @@ A Topo Template is a repository that defines one or more container services usin
 
 ## Examples
 
-### Single Service Template
+### Single Service Project
 
-A Template that builds a single container image:
+A Project that builds a single container image:
 
 **compose.yaml**
 
@@ -37,19 +37,19 @@ x-topo:
     - "NEON"
 ```
 
-### Multi-Service Template
+### Multi-Service Project
 
-A Template that composes multiple services, which can extend other Templates or use public images:
+A Project that composes multiple services, which can extend other Projects or use public images:
 
 **compose.yaml**
 
 ```yaml
 # standard https://github.com/compose-spec/compose-spec/
 services:
-  # A service that extends another Template
+  # A service that extends another Project
   cool-service:
     extends:
-      file: ./cool-service-template/compose.yaml
+      file: ./cool-service-project/compose.yaml
       service: cool-service
     build:
       args:
@@ -70,7 +70,7 @@ x-topo:
     - "NEON"
 ```
 
-This allows Templates to be runnable with plain `docker compose` while Implementations can add customization and local development workflows.
+This allows Projects to be runnable with plain `docker compose` while Implementations can add customization and local development workflows.
 
 ## Spec Examples
 
@@ -83,11 +83,11 @@ This allows Templates to be runnable with plain `docker compose` while Implement
 
 - A Zephyr starter program compatible with [Remoteproc Runtime](https://github.com/arm/remoteproc-runtime)
 - An LLM model running on an Arm-SIMD optimised (e.g. KleidiAI) inference back-end
-- A Template with one service running on the primary OS and another running on a remote processor, with both services co-ordinating over RPMsg
+- A Project with one service running on the primary OS and another running on a remote processor, with both services co-ordinating over RPMsg
 
 ## x-topo Schema
 
-The `x-topo` extension provides metadata for Templates. If included, it must be specified at the root level of a [Compose file](https://compose-spec.io).
+The `x-topo` extension provides metadata for Projects. If included, it must be specified at the root level of a [Compose file](https://compose-spec.io).
 
 ### Example
 
@@ -97,8 +97,8 @@ x-topo:
   description: string # Optional
   features: [string] # Optional
   deployment_success_message: string # Optional
-  args: # Optional
-    <ARG_NAME>:
+  parameters: # Optional
+    <PARAMETER_NAME>:
       description: string # Optional
       required: boolean # Optional
       default: string # Optional
@@ -108,19 +108,19 @@ x-topo:
 ### Fields
 
 **`name`** (string, required)
-Unique identifier for the Template.
+Unique identifier for the Project.
 
 **`description`** (string, optional)
-Multiline human-readable explanation of what the Template does.
+Multiline human-readable explanation of what the Project does.
 
 **`features`** (array of strings, optional)
-Target features required or utilised by the Template (e.g., `SVE`, `NEON`, `SME`).
+Target features required or utilised by the Project (e.g., `SVE`, `NEON`, `SME`).
 
 **`deploy_success_message`** (string, optional)
 Message displayed to the user after a successful deployment. If omitted, a default message is shown.
 
-**`args`** (object, optional)
-Dictionary of build argument definitions. Each key is an argument name (e.g., `GREETING`) with the following properties:
+**`parameters`** (object, optional)
+Dictionary of project parameter definitions. Each key is a parameter name (e.g., `GREETING`) with the following properties:
 
 - **`description`** (string, optional) — Context displayed in user prompts
 - **`required`** (boolean, optional) — If `true`, Implementations must enforce input or error
