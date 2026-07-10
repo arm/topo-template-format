@@ -37,7 +37,7 @@ Because this is valid Compose, any Project can be run with plain `docker compose
 - Human-readable spec:
   - [Overview](docs/00-overview.md)
   - [Authoring Topo Projects](docs/01-authoring-projects.md)
-  - [Project Configuration](docs/02-parameterization.md)
+  - [Project Configuration](docs/02-project-configuration.md)
   - [Schema Compliance](docs/03-schema.md)
 - Machine-readable schema:
   - [`schema/topo-project-specification.json`](schema/topo-project-specification.json)
